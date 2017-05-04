@@ -2,7 +2,7 @@ This add-on requires the following libraries:
 <br>Jquery-3.1.1 or higher</br>
 Jquery-ui-1.12.0 or higher
 <br><b>Initializing iframe tabs</b></br>
-   The attrubute tabButtonClose: Define if show or hide button close tab.
+   The attribute tabButtonClose: Define if show or hide button close tab.
    The attribute UseMaxSize: Define if the iframe size width auto adjust to div container or body container.
 <body><pre><code>
 <div id='Content_tabs'></div>

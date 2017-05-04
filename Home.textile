@@ -1,0 +1,92 @@
+This add-on requires the following libraries:
+<br>Jquery-3.1.1 or higher</br>
+Jquery-ui-1.12.0 or higher
+<br><b>Initializing iframe tabs</b></br>
+   The attrubute tabButtonClose: Define if show or hide button close tab.
+   The attribute UseMaxSize: Define if the iframe size width auto adjust to div container or body container.
+<body><pre><code>
+<div id='Content_tabs'></div>
+<script>
+	var tabs = $('#Content_tabs').RAC_iframeTabs({
+		tabButtonClose: true, /*true=show and false=hide*/
+		UseMaxSize: 'container', /*this option set (container, document, body)*/
+	});
+</script>
+</code></pre></body>
+
+<br><b>Add new single tab</b></br>
+Add a simple tab:
+Attribute: title = The name of tab
+Attribute: link = The link open in the iframe of the tab
+<body><pre><code>
+<script>
+	tabs.AddTab([{title:'Google', link:'www.google.com'}]);
+</script>
+</code></pre></body>
+
+
+<br><b>Add new advanced tab</b></br>
+In the Extrabuttons attribute: you can include buttons on the tab to be added
+<body><pre><code>
+<script>
+	var bt = {Position:'left', MButton:"<img src='images/google.png' onclick='MiEventoOnclic()'>"};  
+	tabs.AddTab([{title:'Google', link:'www.google.com, Extrabuttons:bt}]);
+	function MiEventoOnclic()
+	{
+		alert('click on extra button');
+	}
+</script>
+</code></pre></body>
+
+<br><b>Functions</b></br>
+<body><pre><code>
+        /*Activate tab from index (By order of add)*/
+	tabs.FocusTabyIndex(1);
+
+        /*Activate tab from tab name*/
+	tabs.FocusTabyName('Google');
+
+        /*Delete tab from index (By order of add)*/
+	tabs.RemoveTabFromIndex(index);
+
+        /*Delete all tabs*/
+	tabs.ClearAll();
+
+        /*Get active tab (index)*/
+	var index = tabs.GetActiveTabByIndex();
+
+        /*Get active tab (id)*/
+	var id = tabs.GetActiveTabById();
+
+        /*Get all tabs*/
+	var obj =  tabs.GetAllTabs();
+	for(i = 0; i < obj.length; i++ )
+	{
+		alert(obj[i].title);
+	}
+
+        /*Change tab link*/
+	tabs.FocusTabyIndex(0);
+	tabs.ChangeLink(0, 'www.anotherpage.com');
+
+        /*Reload page of x tab*/
+	var tid = tabs.GetActiveTabById();
+	tabs.reloadTab(tid);
+</code></pre></body>
+
+<br><b>Events</b></br>
+The event OnAddTab: Occurs when a new tab is added
+	return object information: {title:itabinfo[i].title, link:itabinfo[i].link, id:tbid}
+The event OnRemoTab: Occurs when a delete tab
+	return object information: {title:itabinfo[i].title, link:itabinfo[i].link, id:tbid}
+<body><pre><code>
+<div id='Content_tabs'></div>
+<script>
+	var tabs = $('#Content_tabs').RAC_iframeTabs({
+		tabButtonClose: true, /*true=show and false=hide*/
+		UseMaxSize: 'container', /*this option set (container, document, body)*/
+		OnAddTab: function(obj){alert('Add tab title=' + obj.Title);},
+		OnRemoTab: function(ob){alert('Remove tab title=' + obj.Title);},
+	});
+</script>
+</code></pre></body>

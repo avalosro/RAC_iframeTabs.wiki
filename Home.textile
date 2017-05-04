@@ -15,7 +15,6 @@ Jquery-ui-1.12.0 or higher
 </code></pre></body>
 
 <br><b>Add new single tab</b></br>
-Add a simple tab:
 Attribute: title = The name of tab
 Attribute: link = The link open in the iframe of the tab
 <body><pre><code>

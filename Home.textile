@@ -40,7 +40,7 @@ In the Extrabuttons attribute: you can include buttons on the tab to be added
 <br><b>Functions</b></br>
 <body><pre><code>
         /*Activate tab from index (By order of add)*/
-	tabs.FocusTabyIndex(1);
+        tabs.FocusTabyIndex(1);
 
         /*Activate tab from tab name*/
 	tabs.FocusTabyName('Google');
@@ -74,10 +74,10 @@ In the Extrabuttons attribute: you can include buttons on the tab to be added
 </code></pre></body>
 
 <br><b>Events</b></br>
-The event OnAddTab: Occurs when a new tab is added
-	return object information: {title:itabinfo[i].title, link:itabinfo[i].link, id:tbid}
-The event OnRemoTab: Occurs when a delete tab
-	return object information: {title:itabinfo[i].title, link:itabinfo[i].link, id:tbid}
+The event <b>OnAddTab</b>: Occurs when a new tab is added
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return object information: {title:itabinfo[i].title, link:itabinfo[i].link, id:tbid}
+The event <b>OnRemoTab</b>: Occurs when a delete tab
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return object information: {title:itabinfo[i].title, link:itabinfo[i].link, id:tbid}
 <body><pre><code>
 <div id='Content_tabs'></div>
 <script>
